@@ -1,0 +1,34 @@
+type: update
+jpsVersion: '1.7'
+id: image-optimizers-installer
+name: Image Optimizers Installer
+description: Installs jpegoptim, optipng, pngquant, gifsicle, cwebp, and avifenc on AlmaLinux.
+logo: https://raw.githubusercontent.com/unanim-studio/image-optimizers-installer/refs/heads/main/logo.png
+
+targetNodes:
+  nodeGroup: '*'
+
+onInstall:
+  - log: Enabling EPEL and CRB repositories...
+  - cmd [${targetNodes.nodeGroup}]:
+      - dnf install -y epel-release
+      - dnf config-manager --set-enabled crb
+    user: root
+
+  - log: Installing image optimization tools...
+  - cmd [${targetNodes.nodeGroup}]:
+      - dnf install -y jpegoptim optipng pngquant gifsicle libwebp-tools libavif-tools
+    user: root
+
+  - log: Verifying installations...
+  - cmd [${targetNodes.nodeGroup}]:
+      - which jpegoptim optipng pngquant gifsicle cwebp avifenc
+    user: root
+
+success: |
+  The following tools have been successfully installed system-wide:
+  * **jpegoptim** (JPEG)
+  * **optipng** & **pngquant** (PNG)
+  * **gifsicle** (GIF)
+  * **cwebp** (WebP)
+  * **avifenc** (AVIF)
